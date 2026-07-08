@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Dream — Sites web qui convertissent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================
+   GUIDE DE PERSONNALISATION
+   1. NUMÉRO WHATSAPP : tout en bas du <script>, modifie WHATSAPP_NUMBER
+      (format international sans + ni espace, ex: 2250700000000)
+   2. PORTFOLIO : cherche "PROJET_1.jpg" à "PROJET_6.jpg" dans le HTML
+      et remplace par des captures d'écran de tes sites.
+   3. TARIFS : cherche <!-- MODIFIE-MOI : TARIF --> pour ajuster les prix.
+   ============================================ */
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#101820;
+  --ink-soft:#4d5b68;
+  --paper:#f5f6f4;
+  --paper-dim:#eceee9;
+  --line:#d8dcd5;
+  --dream:#6c5ce7;
+  --dream-soft:#ece9fb;
+  --grow:#1fae7a;
+  --grow-soft:#e3f6ee;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-weight:400;
+  line-height:1.65;
+}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--ink);font-weight:600;letter-spacing:-0.01em}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:inherit;text-decoration:none}
+section{padding:120px 24px;max-width:1180px;margin:0 auto;position:relative}
+@media (max-width:768px){section{padding:80px 20px}}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--dream);font-weight:500;margin-bottom:16px;display:inline-flex;align-items:center;gap:8px;
+}
+.eyebrow::before{content:'';width:6px;height:6px;background:var(--dream);border-radius:50%;display:inline-block}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* corner-tick signature element */
+.blueprint-frame{position:relative}
+.blueprint-frame::before,.blueprint-frame::after,
+.blueprint-frame .tick-br,.blueprint-frame .tick-bl{
+  content:'';position:absolute;width:14px;height:14px;
+  border-color:var(--dream);opacity:.55;
+}
+.blueprint-frame::before{top:-1px;left:-1px;border-top:2px solid var(--dream);border-left:2px solid var(--dream)}
+.blueprint-frame::after{top:-1px;right:-1px;border-top:2px solid var(--dream);border-right:2px solid var(--dream)}
+.blueprint-frame .tick-bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--dream);border-left:2px solid var(--dream)}
+.blueprint-frame .tick-br{bottom:-1px;right:-1px;border-bottom:2px solid var(--dream);border-right:2px solid var(--dream)}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(245,246,244,0.85);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:8px;height:8px;background:var(--dream);border-radius:50%}
+nav.links{display:flex;gap:32px;font-size:14px;font-weight:500}
+@media (max-width:768px){nav.links{display:none}}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;
+  font-size:14px;font-weight:600;cursor:pointer;border:none;transition:.25s;
+}
+.btn-primary{background:var(--grow);color:#fff}
+.btn-primary:hover{background:#188a61;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--dream);color:var(--dream)}
+.btn svg{width:16px;height:16px}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;padding-top:120px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:48px 48px;
+  background-position:center;
+  position:relative;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 30%, var(--paper) 10%, rgba(245,246,244,0.4) 60%, var(--paper) 100%);
+  z-index:0;
+}
+.hero-inner{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px;text-align:center}
+.hero h1{
+  font-size:clamp(38px,6.4vw,76px);line-height:1.05;max-width:920px;margin:0 auto;
+}
+.hero h1 .accent{color:var(--dream)}
+.hero p.sub{
+  font-size:clamp(16px,2vw,19px);color:var(--ink-soft);max-width:560px;margin:24px auto 40px;font-weight:300;
+}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-stats{
+  display:flex;justify-content:center;gap:48px;margin-top:72px;flex-wrap:wrap;
+}
+.hstat{text-align:center}
+.hstat .num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--ink)}
+.hstat .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+
+/* ===== POURQUOI ===== */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px;border-radius:14px;overflow:hidden}
+@media (max-width:768px){.why-grid{grid-template-columns:1fr}}
+.why-card{background:var(--white);padding:40px 36px}
+.why-card .why-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dream);margin-bottom:14px;display:block}
+.why-card h3{font-size:19px;margin-bottom:10px}
+.why-card p{color:var(--ink-soft);font-size:15px}
+
+/* ===== PORTFOLIO ===== */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+@media (max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.portfolio-grid{grid-template-columns:1fr}}
+.project-card{position:relative;cursor:default}
+.browser-frame{
+  border-radius:10px;overflow:hidden;border:1px solid var(--line);
+  background:var(--white);box-shadow:0 18px 40px -28px rgba(16,24,32,0.25);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.project-card:hover .browser-frame{transform:translateY(-5px);box-shadow:0 28px 60px -28px rgba(16,24,32,0.32)}
+.browser-bar{
+  background:var(--paper-dim);padding:9px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);
+}
+.browser-bar span{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.browser-screen{
+  aspect-ratio:16/10;background-image:url('PROJET_1.jpg');background-size:cover;background-position:top center;
+  background-color:var(--dream-soft);
+  display:flex;align-items:center;justify-content:center;
+}
+.browser-screen span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dream);opacity:.55;letter-spacing:1px}
+.project-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.project-meta h4{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600}
+.project-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--grow);background:var(--grow-soft);padding:4px 9px;border-radius:5px;
+}
+
+/* ===== TARIFS ===== */
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:54px}
+@media (max-width:1000px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.pricing-grid{grid-template-columns:1fr}}
+.price-card{
+  background:var(--white);border:1px solid var(--line);border-radius:16px;padding:32px 26px;
+  display:flex;flex-direction:column;position:relative;
+}
+.price-card.featured{border-color:var(--dream);box-shadow:0 20px 50px -30px rgba(108,92,231,0.4)}
+.price-card.featured .featured-tag{
+  position:absolute;top:-12px;left:26px;background:var(--dream);color:#fff;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  padding:5px 10px;border-radius:6px;
+}
+.price-card h3{font-size:18px;margin-bottom:6px}
+.price-card .desc{font-size:13.5px;color:var(--ink-soft);margin-bottom:22px;min-height:54px}
+.complexity-meter{display:flex;gap:4px;margin-bottom:18px}
+.complexity-meter span{height:4px;flex:1;background:var(--line);border-radius:2px}
+.complexity-meter span.fill{background:var(--dream)}
+.price-card .price{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-bottom:4px}
+.price-card .price small{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:400;color:var(--ink-soft)}
+.price-card .price-from{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);margin-bottom:24px;letter-spacing:.5px}
+.price-card ul{list-style:none;margin-bottom:28px;flex:1}
+.price-card li{font-size:13.5px;color:var(--ink-soft);padding:7px 0;display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--paper-dim)}
+.price-card li:first-child{border-top:none}
+.price-card li::before{content:'✓';color:var(--grow);font-weight:700;flex-shrink:0}
+.price-card .btn{width:100%;justify-content:center}
+
+/* ===== CONTACT CTA ===== */
+.contact-cta{
+  background:var(--ink);border-radius:28px;padding:80px 48px;text-align:center;color:#fff;
+  position:relative;overflow:hidden;
+}
+.contact-cta::before{
+  content:'';position:absolute;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle, rgba(108,92,231,0.35), transparent 70%);
+  top:-200px;right:-160px;
+}
+.contact-cta h2{color:#fff;font-size:clamp(28px,4.4vw,44px);max-width:560px;margin:0 auto 18px;position:relative;z-index:1}
+.contact-cta p{color:#c7cdd4;max-width:460px;margin:0 auto 36px;font-size:15.5px;position:relative;z-index:1}
+.contact-cta .btn-primary{font-size:16px;padding:16px 32px;position:relative;z-index:1}
+
+/* ===== FOOTER ===== */
+footer{padding:70px 24px 40px;text-align:center;border-top:1px solid var(--line)}
+footer .logo{justify-content:center;margin-bottom:24px}
+.verse-block{
+  max-width:520px;margin:0 auto 30px;padding:28px 30px;background:var(--dream-soft);border-radius:14px;
+}
+.verse-block p.verse{font-family:'Space Grotesk',sans-serif;font-style:normal;font-size:16.5px;color:var(--ink);margin-bottom:8px;line-height:1.5}
+.verse-block span.ref{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dream)}
+footer .tagline{font-size:13.5px;color:var(--ink-soft);max-width:380px;margin:0 auto 30px}
+footer .copy{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);opacity:.7}
+
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;z-index:300;
+  width:58px;height:58px;border-radius:50%;background:var(--grow);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(31,174,122,0.6);
+  animation:wa-pulse 2.4s infinite;
+}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+@keyframes wa-pulse{
+  0%{box-shadow:0 10px 30px -8px rgba(31,174,122,0.6)}
+  50%{box-shadow:0 10px 30px -4px rgba(31,174,122,0.9), 0 0 0 10px rgba(31,174,122,0.12)}
+  100%{box-shadow:0 10px 30px -8px rgba(31,174,122,0.6)}
+}
+@media (prefers-reduced-motion:reduce){.wa-float{animation:none}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo"><span class="dot"></span>Digital Dream</div>
+    <nav class="links">
+      <a href="#pourquoi">Pourquoi un site</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#" class="btn btn-primary whatsapp-link" target="_blank">
+      <svg viewBox="0 0 32 32" fill="white"><path d="M16 0C7.16 0 0 7.16 0 16c0 2.85.75 5.6 2.16 8.03L0 32l8.2-2.1C10.5 31.27 13.2 32 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.27c-2.5 0-4.95-.68-7.07-1.96l-.5-.3-5.06 1.3 1.34-4.93-.33-.5A13.2 13.2 0 0 1 2.73 16C2.73 8.66 8.66 2.73 16 2.73S29.27 8.66 29.27 16 23.34 29.27 16 29.27zm7.3-9.86c-.4-.2-2.36-1.16-2.72-1.3-.36-.13-.63-.2-.9.2-.26.4-1 1.3-1.24 1.56-.23.27-.46.3-.85.1-2.3-1.15-3.8-2.05-5.32-4.65-.4-.7.4-.65 1.14-2.17.13-.27.06-.5-.06-.7-.13-.2-.96-2.3-1.3-3.16-.34-.83-.7-.7-.96-.7-.25-.02-.53-.02-.8-.02-.27 0-.7.1-1.07.5-.36.4-1.4 1.36-1.4 3.33 0 1.96 1.43 3.86 1.63 4.13.2.27 2.76 4.2 6.7 5.73 3.33 1.3 4 1.04 4.73.97.73-.06 2.36-.96 2.7-1.9.33-.93.33-1.7.23-1.9-.1-.16-.36-.27-.76-.46z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <h1>On ne vend pas des sites web.<br>On construit des <span class="accent">rêves numériques</span>.</h1>
+    <p class="sub">Digital Dream conçoit des sites vitrines, portfolios, wishlists et e-commerce pensés pour transformer vos visiteurs en clients.</p>
+    <div class="hero-cta">
+      <a href="#" class="btn btn-primary whatsapp-link" target="_blank">Discuter sur WhatsApp</a>
+      <a href="#portfolio" class="btn btn-ghost">Voir le portfolio</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num mono">4</div><div class="lbl">Types de sites</div></div>
+      <div class="hstat"><div class="num mono">100%</div><div class="lbl">Sur mesure</div></div>
+      <div class="hstat"><div class="num mono">48h</div><div class="lbl">Premier aperçu</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POURQUOI UN SITE WEB ===== -->
+<section id="pourquoi">
+  <span class="eyebrow">Pourquoi c'est important</span>
+  <h2 style="font-size:clamp(26px,4vw,38px);max-width:640px">Pourquoi votre entreprise a besoin d'un site web</h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-num mono">// crédibilité</span>
+      <h3>On vous prend au sérieux</h3>
+      <p>Un site professionnel rassure un client avant même votre premier échange. C'est souvent la première impression que vous donnez.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num mono">// disponibilité</span>
+      <h3>Ouvert 24h/24, 7j/7</h3>
+      <p>Votre site travaille pour vous même quand vous dormez. Vos clients vous trouvent, vous découvrent et vous contactent à toute heure.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num mono">// indépendance</span>
+      <h3>Vous ne dépendez pas d'un algorithme</h3>
+      <p>Un compte Instagram peut disparaître, être suspendu ou simplement moins vu. Votre site vous appartient, point final.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-num mono">// conversion</span>
+      <h3>Plus de visiteurs, plus de clients</h3>
+      <p>Un bon site transforme une simple visite en message WhatsApp, en appel ou en commande. C'est un outil de vente, pas juste une vitrine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="portfolio">
+  <span class="eyebrow">Réalisations</span>
+  <h2 style="font-size:clamp(26px,4vw,38px);max-width:640px">Quelques sites que nous avons conçus</h2>
+
+  <div class="portfolio-grid">
+    <div class="project-card reveal">
+      <div class="browser-frame">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="browser-screen" style="background-image:url('img\ 1.jpg')"><span>PROJET_1</span></div>
+      </div>
+      <div class="project-meta"><h4>UIO Store</h4><a href="https://infinity-dream-digital.github.io/UIOstore/"><span class="project-tag">Voir</span></a></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="browser-frame">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="browser-screen" style="background-image:url('./img\ 2.jpg')"><span>PROJET_2</span></div>
+      </div>
+      <div class="project-meta"><h4>WEEZ</h4><a href="https://infinity-dream-digital.github.io/Weez/"><span class="project-tag">Voir</span></a></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="browser-frame">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="browser-screen" style="background-image:url('./img\ 3.jpg')"><span>PROJET_3</span></div>
+      </div>
+      <div class="project-meta"><h4>Little beauty</h4><a href="https://infinity-dream-digital.github.io/little-beauty/"><span class="project-tag">Voir</span></a></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="browser-frame">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="browser-screen" style="background-image:url('./img\ 5.jpg')"><span>PROJET_4</span></div>
+      </div>
+      <div class="project-meta"><h4>GDG Store</h4><a href="https://infinity-dream-digital.github.io/Shoes/"><span class="project-tag">Voir</span></a></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="browser-frame">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="browser-screen" style="background-image:url('./img\ 6.jpg')"><span> PROJET_5</span></div>
+      </div>
+      <div class="project-meta"><h4>Univers des qualités</h4><a href="https://infinity-dream-digital.github.io/Chic-femmes/"><span class="project-tag">Voir</span></a></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="browser-frame">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="browser-screen" style="background-image:url('./Img\ 7.jpg')"><span>PROJET_6.</span></div>
+      </div>
+      <div class="project-meta"><h4>Mind up</h4><a href="https://infinity-dream-digital.github.io/Mindup/"><span class="project-tag">Voir</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TARIFS ===== -->
+<section id="tarifs">
+  <span class="eyebrow">Investissement</span>
+  <h2 style="font-size:clamp(26px,4vw,38px);max-width:640px">Un tarif pour chaque besoin</h2>
+  <p style="color:var(--ink-soft);max-width:560px;margin-top:14px">Du plus simple au plus complet — la barre ci-dessous indique le niveau de complexité de chaque formule.</p>
+
+  <div class="pricing-grid">
+    <!-- MODIFIE-MOI : TARIF 1 -->
+    <div class="price-card reveal">
+      <h3>Wishlist, occasion spéciale</h3>
+      <p class="desc">Une liste de cadeaux élégante pour un anniversaire, une manière atypique de célébrer une personne.</p>
+      <div class="complexity-meter"><span class="fill"></span><span></span><span></span><span></span></div>
+      <div class="price"> 15 000 <small>FCFA</small></div>
+      <div class="price-from mono">à partir de</div>
+      <ul>
+        <li>Liste d'articles personnalisée</li>
+        <li>Design adapté à l'occasion</li>
+        <li>Lien facile à partager</li>
+        <li>Mise à jour en temps réel</li>
+      </ul>
+      <a href="#" class="btn btn-ghost whatsapp-link" target="_blank">Demander ce tarif</a>
+    </div>
+
+    <!-- MODIFIE-MOI : TARIF 2 -->
+    <div class="price-card reveal">
+      <h3>Site vitrine, portfolio</h3>
+      <p class="desc">Pour présenter votre travail, vos créations ou votre profil professionnel ou pour présenter votre entreprise et vos services avec professionnalisme.</p>
+      <div class="complexity-meter"><span class="fill"></span><span class="fill"></span><span></span><span></span></div>
+      <div class="price">25 000 <small>FCFA</small></div>
+      <div class="price-from mono">à partir de</div>
+      <ul>
+        <li>Galerie de projets</li>
+        <li>Présentation de vos compétences</li>
+        <li>Formulaire / bouton de contact</li>
+        <li>Design responsive</li>
+        <li>Jusqu'à 5 pages (pour site vitrine)</li>
+        <li>Présentation de vos services</li>
+        <li>Référencement de base (SEO)</li>
+        <li>Bouton WhatsApp intégré</li>
+      </ul>
+      <a href="#" class="btn btn-ghost whatsapp-link" target="_blank">Demander ce tarif</a>
+    </div>
+
+    <!-- MODIFIE-MOI : TARIF 3 -->
+    <div class="price-card featured reveal">
+      <span class="featured-tag">Populaire</span>
+      <h3>Site de réservation</h3>
+      <p class="desc">Permettez à vos clients de réserver vos services en quelques clics, 24h/24 et 7j/7.</p>
+      <div class="complexity-meter"><span class="fill"></span><span class="fill"></span><span class="fill"></span><span></span></div>
+      <div class="price">35 000 <small>FCFA</small></div>
+      <div class="price-from mono">à partir de</div>
+      <ul>
+        <li>Réservation en ligne en temps réel</li>
+        <li>Sélection du service ou de la prestation</li>
+        <li>Tableau de bord pour gérer les réservations</li>
+        <li>Notifications par e-mail ou SMS</li>
+      </ul>
+      <a href="#" class="btn btn-primary whatsapp-link" target="_blank">Demander ce tarif</a>
+    </div>
+
+    <!-- MODIFIE-MOI : TARIF 4 -->
+    <div class="price-card reveal">
+      <h3>E-commerce</h3>
+      <p class="desc">Pour vendre vos produits en ligne, du catalogue jusqu'à la commande.</p>
+      <div class="complexity-meter"><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span></div>
+      <div class="price">45 000<small>FCFA</small></div>
+      <div class="price-from mono">à partir de</div>
+      <ul>
+        <li>Catalogue produits illimité</li>
+        <li>Panier & commande en ligne</li>
+        <li>Gestion des stocks</li>
+        <li>Tableau de bord pour gérer les commandes</li>
+      </ul>
+      <a href="#" class="btn btn-ghost whatsapp-link" target="_blank">Demander ce tarif</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="contact-cta reveal">
+    <h2>Prêt à donner vie à votre site ?</h2>
+    <p>Décrivez-moi votre projet sur WhatsApp et je vous réponds avec un premier aperçu sous 48h.</p>
+    <a href="#" class="btn btn-primary whatsapp-link" target="_blank">
+      <svg viewBox="0 0 32 32" fill="white" style="width:18px;height:18px"><path d="M16 0C7.16 0 0 7.16 0 16c0 2.85.75 5.6 2.16 8.03L0 32l8.2-2.1C10.5 31.27 13.2 32 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.27c-2.5 0-4.95-.68-7.07-1.96l-.5-.3-5.06 1.3 1.34-4.93-.33-.5A13.2 13.2 0 0 1 2.73 16C2.73 8.66 8.66 2.73 16 2.73S29.27 8.66 29.27 16 23.34 29.27 16 29.27zm7.3-9.86c-.4-.2-2.36-1.16-2.72-1.3-.36-.13-.63-.2-.9.2-.26.4-1 1.3-1.24 1.56-.23.27-.46.3-.85.1-2.3-1.15-3.8-2.05-5.32-4.65-.4-.7.4-.65 1.14-2.17.13-.27.06-.5-.06-.7-.13-.2-.96-2.3-1.3-3.16-.34-.83-.7-.7-.96-.7-.25-.02-.53-.02-.8-.02-.27 0-.7.1-1.07.5-.36.4-1.4 1.36-1.4 3.33 0 1.96 1.43 3.86 1.63 4.13.2.27 2.76 4.2 6.7 5.73 3.33 1.3 4 1.04 4.73.97.73-.06 2.36-.96 2.7-1.9.33-.93.33-1.7.23-1.9-.1-.16-.36-.27-.76-.46z"/></svg>
+      Démarrer mon projet sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="logo"><span class="dot"></span>Digital Dream</div>
+  <div class="verse-block">
+    <p class="verse">« Si l'Éternel ne bâtit pas la maison, ceux qui la bâtissent travaillent en vain. »</p>
+    <span class="ref">Psaume 127:1</span>
+  </div>
+  <p class="tagline">Chaque projet que nous construisons trouve son sens et sa force en Dieu. Merci de nous faire confiance pour bâtir le vôtre.</p>
+  <p class="copy">© Digital Dream — Tous droits réservés</p>
+</footer>
+
+<a href="#" class="wa-float whatsapp-link" target="_blank" aria-label="Contacter sur WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 0C7.16 0 0 7.16 0 16c0 2.85.75 5.6 2.16 8.03L0 32l8.2-2.1C10.5 31.27 13.2 32 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.27c-2.5 0-4.95-.68-7.07-1.96l-.5-.3-5.06 1.3 1.34-4.93-.33-.5A13.2 13.2 0 0 1 2.73 16C2.73 8.66 8.66 2.73 16 2.73S29.27 8.66 29.27 16 23.34 29.27 16 29.27zm7.3-9.86c-.4-.2-2.36-1.16-2.72-1.3-.36-.13-.63-.2-.9.2-.26.4-1 1.3-1.24 1.56-.23.27-.46.3-.85.1-2.3-1.15-3.8-2.05-5.32-4.65-.4-.7.4-.65 1.14-2.17.13-.27.06-.5-.06-.7-.13-.2-.96-2.3-1.3-3.16-.34-.83-.7-.7-.96-.7-.25-.02-.53-.02-.8-.02-.27 0-.7.1-1.07.5-.36.4-1.4 1.36-1.4 3.33 0 1.96 1.43 3.86 1.63 4.13.2.27 2.76 4.2 6.7 5.73 3.33 1.3 4 1.04 4.73.97.73-.06 2.36-.96 2.7-1.9.33-.93.33-1.7.23-1.9-.1-.16-.36-.27-.76-.46z"/></svg>
+</a>
+
+<script>
+/* ====== À PERSONNALISER ====== */
+const WHATSAPP_NUMBER = "2250102002898"; // <-- remplace par ton vrai numéro (format international, sans + ni espace)
+const WHATSAPP_MESSAGE = "Bonjour Digital Dream, je voudrais discuter d'un projet de site web.";
+/* ============================== */
+
+const waLink = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+document.querySelectorAll('.whatsapp-link').forEach(el => el.href = waLink);
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('visible'); });
+},{threshold:0.12});
+revealEls.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
